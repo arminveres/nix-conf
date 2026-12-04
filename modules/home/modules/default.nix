@@ -8,6 +8,7 @@
     ./hyprland.nix
     ./neovim.nix
     ./latex.nix
+    ./study.nix
     ./rust.nix
     ./desktop.nix
     ./zsh.nix
@@ -23,6 +24,7 @@
     hyprlandwm.enable = lib.mkDefault false;
     neovim.enable = lib.mkDefault false;
     latex.enable = lib.mkDefault false;
+    study.enable = lib.mkDefault false;
     zsh.enable = lib.mkDefault false;
     terminal-tools.enable = lib.mkDefault false;
   };

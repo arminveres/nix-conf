@@ -55,6 +55,7 @@ in
       latex.enable = true;
       desktop.enable = true;
       terminal-tools.enable = true;
+      study.enable = true;
 
       hyprlandwm = {
         enable = true;
