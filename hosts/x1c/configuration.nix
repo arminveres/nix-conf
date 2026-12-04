@@ -24,6 +24,7 @@ in
   bluetooth.enable = true;
   docker.enable = true;
   desktop.enable = true;
+  gaming.enable = true;
 
   # enable hyprlock pam authentication
   # security.pam.services.hyprlock = { fprintAuth = false; enableGnomeKeyring = true; };
@@ -51,7 +52,6 @@ in
     ave = {
       zsh.enable = true;
       neovim.enable = true;
-      gaming.enable = false;
       latex.enable = true;
       desktop.enable = true;
       terminal-tools.enable = true;
