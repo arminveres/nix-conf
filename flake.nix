@@ -33,6 +33,10 @@
       url = "github:xremap/nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mddog = {
+      url = "github:qu8n/mddog";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

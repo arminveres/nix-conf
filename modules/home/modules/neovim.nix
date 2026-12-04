@@ -117,6 +117,8 @@ in
         onefetch
 
         inotify-tools # improved filewatcher for neovim
+
+        inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
   };
