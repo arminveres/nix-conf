@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  systemSettings,
   ...
 }:
 {
@@ -11,6 +12,8 @@
   };
 
   config = lib.mkIf config.gaming.enable {
+    home-manager.users.${systemSettings.username}.ave.gaming.enable = true;
+
     environment.systemPackages = with pkgs; [
       # vkbasalt # A Vulkan post processing layer for Linux
       # this may be missing for some games on steam

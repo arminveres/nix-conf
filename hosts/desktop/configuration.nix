@@ -30,7 +30,6 @@
       zsh.enable = true;
       terminal-tools.enable = true;
       neovim.enable = true;
-      gaming.enable = true;
       latex.enable = true;
       desktop.enable = true;
       hyprlandwm = {
