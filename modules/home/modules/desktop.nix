@@ -2,8 +2,12 @@
   pkgs,
   lib,
   config,
+  systemSettings,
   ...
 }:
+let
+  helpers = import ../helpers.nix { inherit config systemSettings; };
+in
 {
   options.ave = {
     desktop.enable = lib.mkEnableOption "enables Home-Manager Desktop module, which includes basic tools to work with a GUI based system.";
@@ -45,7 +49,7 @@
         gnome-disk-utility
         dconf
         alacritty # terminal
-        # ghostty  # TODO(aver): 18-07-2025 seems to have some weird loading issues
+        ghostty
         nautilus # filebrowser
         baobab # disk usage
         networkmanagerapplet # network tools
@@ -86,6 +90,8 @@
         ".config/face.jpg".source = ../.assets/profile.jpg;
       };
     };
+
+    xdg.configFile = helpers.linkDir "alacritty" // helpers.linkDir "ghostty";
 
     xdg.mime.enable = true;
     dconf = {
