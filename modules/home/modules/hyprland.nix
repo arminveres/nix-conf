@@ -204,7 +204,7 @@ in
             font = "Mononoki Nerd Font Propo:weight=bold";
             terminal = "${pkgs.alacritty}/bin/alacritty -e";
             fuzze = "yes";
-            # dpi-aware = true;
+            dpi-aware = true;
             layer = "overlay";
 
             lines = 10;
@@ -215,6 +215,12 @@ in
             inner-pad = 10;
             image-size-ratio = 0.5;
             line-height = 30;
+          };
+          key-bindings = {
+            prev = "none";
+            next = "none";
+            prev-with-wrap = "Up Control+p ISO_Left_Tab";
+            next-with-wrap = "Down Control+n";
           };
           colors = {
             background = "1d2021f0";
