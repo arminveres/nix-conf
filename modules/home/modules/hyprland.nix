@@ -7,6 +7,15 @@
 }:
 let
   helpers = import ../helpers.nix { inherit config systemSettings; };
+  # Gruvbox dark hard, shared with alacritty/ghostty/nvim/GTK in dotfiles.
+  gb = {
+    bg = "1d2021";
+    fg = "fbf1c7";
+    red = "fb4934";
+    green = "b8bb26";
+    blue = "83a598";
+    orange = "fe8019";
+  };
 in
 {
   options.ave.hyprlandwm = {
@@ -206,7 +215,6 @@ in
             fuzze = "yes";
             dpi-aware = true;
             layer = "overlay";
-
             lines = 10;
             width = 80;
             tabs = 8;
@@ -223,13 +231,13 @@ in
             next-with-wrap = "Down Control+n";
           };
           colors = {
-            background = "1d2021f0";
-            text = "fbf1c7ff";
-            match = "fb4934ff";
-            selection = "fe8019dd";
-            selection-text = "ffffffff";
-            selection-match = "000000ff";
-            border = "98971a00";
+            background = "${gb.bg}f0";
+            text = "${gb.fg}ff";
+            match = "${gb.red}ff";
+            selection = "${gb.orange}dd";
+            selection-text = "${gb.bg}ff";
+            selection-match = "${gb.bg}ff";
+            border = "${gb.blue}ee"; # matches hyprland active border
           };
           border = {
             width = 1;
@@ -277,8 +285,8 @@ in
             col = {
               active_border = {
                 colors = [
-                  "rgba(83a598ee)"
-                  "rgba(b8bb26ee)"
+                  "rgba(${gb.blue}ee)"
+                  "rgba(${gb.green}ee)"
                 ];
                 angle = 45;
               };
