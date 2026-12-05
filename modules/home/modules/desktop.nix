@@ -21,19 +21,6 @@ in
 
     programs = {
       mpv.enable = true;
-      zathura = {
-        enable = true;
-        options = {
-          selection-clipboard = "clipboard";
-          font = "JetBrainsMono Nerd Font Propo 10";
-          scroll-step = 50;
-        };
-        mappings = {
-          "<C-/>" = "recolor";
-          "D" = "set first-page-column 1:1";
-          # "<C-d>" = "set first-page-column 1:2";
-        };
-      };
 
       # No reason to enable it for now...
       # java = { enable = true; };
@@ -50,6 +37,7 @@ in
         dconf
         alacritty # terminal
         ghostty
+        zathura
         nautilus # filebrowser
         baobab # disk usage
         networkmanagerapplet # network tools
@@ -91,7 +79,7 @@ in
       };
     };
 
-    xdg.configFile = helpers.linkDir "alacritty" // helpers.linkDir "ghostty";
+    xdg.configFile = helpers.linkDir "alacritty" // helpers.linkDir "ghostty" // helpers.linkDir "zathura";
 
     xdg.mime.enable = true;
     dconf = {
