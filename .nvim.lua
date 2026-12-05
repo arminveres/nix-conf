@@ -1,6 +1,6 @@
 local hostname = vim.loop.os_gethostname() or ""
 -- https://nix-community.github.io/nixd/md_nixd_2docs_2configuration.html
-local flake = '(builtins.getFlake "/home/arminveres/nix-conf")'
+local flake = "(builtins.getFlake " .. os.getenv("HOME") .. '"/nix-conf")'
 local options = {}
 
 if hostname:match("nixos-.*") ~= nil then
