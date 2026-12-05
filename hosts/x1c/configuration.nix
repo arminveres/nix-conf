@@ -20,14 +20,17 @@ in
 
   printing.enable = true;
   fm.enable = true;
-  fingerprint.enable = false;
+  fingerprint.enable = true;
   bluetooth.enable = true;
   docker.enable = true;
   desktop.enable = true;
   gaming.enable = true;
 
   # enable hyprlock pam authentication
-  # security.pam.services.hyprlock = { fprintAuth = false; enableGnomeKeyring = true; };
+  security.pam.services.hyprlock = {
+    fprintAuth = false;
+    enableGnomeKeyring = true;
+  };
 
   services.xremap = {
     enable = true;
@@ -48,6 +51,11 @@ in
   };
 
   home-manager.users.${systemSettings.username} = {
+    programs.hyprlock.settings.auth = {
+      "fingerprint:enabled" = true;
+      "fingerprint:retry_delay" = 250;
+    };
+
     # my modules
     ave = {
       zsh.enable = true;
