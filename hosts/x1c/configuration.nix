@@ -94,7 +94,12 @@ in
             {
               name = "tpps/2-elan-trackpoint";
               accel_profile = "flat";
-              sensitivity = 0.5;
+              sensitivity = 0.75;
+            }
+            {
+              name = "elan0672:00-04f3:3187-touchpad";
+              accel_profile = "flat";
+              sensitivity = 1.0; # -1.0 - 1.0
             }
           ];
 
