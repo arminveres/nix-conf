@@ -64,8 +64,7 @@ in
       hyprpaper = {
         enable = true;
         settings = {
-          #enable splash text rendering over the wallpaper
-          splash = false;
+          splash = false; # enable splash text rendering over the wallpaper
         };
       };
 
@@ -91,7 +90,7 @@ in
             }
             {
               timeout = 900;
-              on-timeout = "bash -c '[[ -f ~/.config/hypr/sleep_inhibit.flag ]] || systemctl suspend'";
+              on-timeout = "systemctl suspend";
             }
           ];
 
@@ -262,7 +261,10 @@ in
       # https://wiki.hypr.land/Configuring/Start/
       configType = "lua";
 
-      systemd = { enable = false; variables = [ "--all" ]; };
+      systemd = {
+        enable = false;
+        variables = [ "--all" ];
+      };
 
       plugins = [ ];
 
