@@ -1,6 +1,7 @@
 {
   systemSettings,
   pkgs,
+  lib,
   config,
   ...
 }:
@@ -24,7 +25,11 @@ in
   bluetooth.enable = true;
   docker.enable = true;
   desktop.enable = true;
+
+  # NOTE: enable the gaming module, but since we do not have dGPU and powersettings are managed by nix,
+  # skip corectl.
   gaming.enable = true;
+  programs.corectrl.enable = lib.mkForce false;
 
   # enable hyprlock pam authentication
   security.pam.services.hyprlock = {
