@@ -12,9 +12,8 @@ let
     bg = "1d2021";
     fg = "fbf1c7";
     red = "fb4934";
-    green = "b8bb26";
-    blue = "83a598";
     orange = "fe8019";
+    orange_dim = "d65d0e"; # gruvbox neutral orange
   };
 in
 {
@@ -239,7 +238,7 @@ in
             selection = "${gb.orange}dd";
             selection-text = "${gb.bg}ff";
             selection-match = "${gb.bg}ff";
-            border = "${gb.blue}ee"; # matches hyprland active border
+            border = "${gb.orange_dim}cc";
           };
           # follow hyprland window borders, including hostConfig overrides
           border = with config.wayland.windowManager.hyprland.settings.config; {
@@ -286,13 +285,7 @@ in
             border_size = 2;
             layout = "master"; # dwindle
             col = {
-              active_border = {
-                colors = [
-                  "rgba(${gb.blue}ee)"
-                  "rgba(${gb.green}ee)"
-                ];
-                angle = 45;
-              };
+              active_border = "rgba(${gb.orange_dim}cc)"; # same as fuzzel border
               inactive_border = "rgba(595959aa)";
             };
           };
