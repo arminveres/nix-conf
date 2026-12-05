@@ -210,10 +210,12 @@ in
         enable = true;
         settings = {
           main = {
-            font = "Mononoki Nerd Font Propo:weight=bold";
+            # size is in points against physical DPI (dpi-aware below), so it
+            # looks the same on the ~160 DPI laptop and desktop panels.
+            font = "Mononoki Nerd Font Propo:weight=bold:size=10";
             terminal = "${pkgs.alacritty}/bin/alacritty -e";
-            fuzze = "yes";
-            dpi-aware = true;
+            fuzzy = "yes";
+            dpi-aware = "yes";
             layer = "overlay";
             lines = 10;
             width = 80;
@@ -222,7 +224,7 @@ in
             vertical-pad = 20;
             inner-pad = 10;
             image-size-ratio = 0.5;
-            line-height = 30;
+            line-height = 15;
           };
           key-bindings = {
             prev = "none";
@@ -239,9 +241,10 @@ in
             selection-match = "${gb.bg}ff";
             border = "${gb.blue}ee"; # matches hyprland active border
           };
-          border = {
-            width = 1;
-            radius = 20;
+          # follow hyprland window borders, including hostConfig overrides
+          border = with config.wayland.windowManager.hyprland.settings.config; {
+            width = general.border_size;
+            radius = decoration.rounding;
           };
         };
       };
