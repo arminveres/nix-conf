@@ -25,6 +25,22 @@ in
     xresources.extraConfig = "Xft.dpi: ${getXDpi 1.5}";
 
     # Save game backup tool
-    services.ludusavi.enable = true;
+    services.ludusavi = {
+      enable = true;
+      settings = {
+        backup.path = "~/Nextcloud/Backups/ludusavi";
+        restore.path = "~/Nextcloud/Backups/ludusavi";
+        roots = [
+          {
+            store = "steam";
+            path = "~/.local/share/Steam";
+          }
+          {
+            store = "heroic";
+            path = "~/.config/heroic";
+          }
+        ];
+      };
+    };
   };
 }
