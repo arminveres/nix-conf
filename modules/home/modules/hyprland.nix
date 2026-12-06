@@ -15,6 +15,8 @@ let
     orange = "fe8019";
     orange_dim = "d65d0e"; # gruvbox neutral orange
   };
+  # corner radius shared by floating windows and fuzzel
+  floatRadius = 10;
 in
 {
   options.ave.hyprlandwm = {
@@ -239,10 +241,10 @@ in
             selection-match = "${gb.bg}ff";
             border = "${gb.orange_dim}cc";
           };
-          # follow hyprland window borders, including hostConfig overrides
-          border = with config.wayland.windowManager.hyprland.settings.config; {
-            width = general.border_size;
-            radius = decoration.rounding;
+          # follow hyprland border width, including hostConfig overrides
+          border = {
+            width = config.wayland.windowManager.hyprland.settings.config.general.border_size;
+            radius = floatRadius;
           };
         };
       };
@@ -294,8 +296,8 @@ in
 
           general = {
             # See https://wiki.hypr.land/Configuring/Basics/Variables/ for more
-            gaps_in = 2;
-            gaps_out = 5;
+            gaps_in = 0;
+            gaps_out = 0;
             border_size = 2;
             layout = "master"; # dwindle
             col = {
@@ -326,7 +328,7 @@ in
 
           decoration = {
             # See https://wiki.hypr.land/Configuring/Basics/Variables/ for more
-            rounding = 5;
+            rounding = 0; # no gaps, so square corners
           };
 
           animations = {
@@ -363,6 +365,11 @@ in
               workspace = "w[tv1]";
             };
             border_size = 0;
+          }
+          # round corners only on floating windows; tiled stay square (decoration.rounding = 0)
+          {
+            match.float = true;
+            rounding = floatRadius;
           }
 
           {
