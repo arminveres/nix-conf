@@ -146,64 +146,14 @@
 
           window_rule = [
             {
-              match.class = "^steam$";
-              workspace = "3 silent";
-            }
-            {
-              match.class = "^heroic$";
-              workspace = "3 silent";
-            }
-            # add steam games to ws 5
-            {
-              match.class = "(steam_app_*)";
-              workspace = "5 silent";
-            }
-            {
               match.class = "(steam_app_*)";
               monitor = "0";
             }
             # { match.class = "(steam_app_*)"; fullscreen = true; }
 
             {
-              match.class = "^signal$";
-              workspace = "6 silent";
-            }
-            {
-              match.class = "^Signal$";
-              workspace = "6 silent";
-            }
-            {
-              match.class = "^discord$";
-              workspace = "6 silent";
-            }
-            {
-              match.class = "^Discord$";
-              workspace = "6 silent";
-            }
-            {
-              match.class = "^WebCord$";
-              workspace = "6 silent";
-            }
-            {
               match.class = "^vesktop$";
               workspace = "6 silent";
-            }
-            {
-              match.title = "^Microsoft Teams*$";
-              workspace = "6 silent";
-            }
-            {
-              match.title = "^Microsoft Teams*$";
-              tile = true;
-            }
-
-            {
-              match.class = "^ch.proton.bridge-gui$";
-              workspace = "7 silent";
-            }
-            {
-              match.class = "^thunderbird$";
-              workspace = "7 silent";
             }
 
             {
@@ -222,15 +172,6 @@
             {
               match.class = "^org.corectrl.CoreCtrl$";
               workspace = "9 silent";
-            }
-
-            {
-              match.class = "^org.gnome.Calculator$";
-              float = true;
-            }
-            {
-              match.title = "^Friends List$";
-              float = true;
             }
           ];
 

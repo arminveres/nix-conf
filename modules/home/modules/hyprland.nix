@@ -274,6 +274,18 @@ in
       # env, window/workspace rules, config.input, config.decoration, ...)
       # are merged in via hostConfig.
       # https://github.com/nix-community/home-manager/blob/master/tests/modules/services/window-managers/hyprland/lua-config.nix
+      #
+      # Merge semantics of `lib.recursiveUpdate base host`:
+      # - nested attrsets are merged key by key at any depth; on conflict the
+      #   host value wins, e.g. host `config.general.border_size = 3` only
+      #   overrides that key and keeps `gaps_in` etc. from the base.
+      # - any non-attrset value, including lists, is replaced as a whole.
+      #   Host-only lists (monitor, workspace_rule, env, device) have no base
+      #   counterpart, so they pass through unchanged. A list present on both
+      #   sides needs the window_rule treatment below.
+      # - `removeAttrs hostConfig [ "window_rule" ]` drops window_rule from the
+      #   host side: it is already joined into the base list, and would
+      #   otherwise replace the combined list.
       settings = lib.recursiveUpdate {
         config = {
           xwayland = {
@@ -337,7 +349,73 @@ in
             new_on_top = true;
           };
         };
-      } config.ave.hyprlandwm.hostConfig;
+
+        # Shared rules, joined with the host rules via `++` instead of
+        # recursiveUpdate, which would replace the whole list. Shared rules
+        # come first, so host rules (evaluated later) can override them.
+        # `hostConfig.window_rule or [ ]` falls back to an empty list if the
+        # host sets no rules; the parentheses keep `or` grouped before `++`.
+        window_rule = [
+          # no border when a single tiled window is visible on the workspace
+          {
+            match = {
+              float = false;
+              workspace = "w[tv1]";
+            };
+            border_size = 0;
+          }
+
+          {
+            match.class = "^steam$";
+            workspace = "3 silent";
+          }
+          {
+            match.class = "^(heroic|com\\.heroicgameslauncher\\.hgl)$";
+            workspace = "3 silent";
+          }
+          # steam games
+          {
+            match.class = "(steam_app_*)";
+            workspace = "5 silent";
+          }
+          {
+            match.class = "^[Ss]ignal$";
+            workspace = "6 silent";
+          }
+          {
+            match.class = "^[Dd]iscord$";
+            workspace = "6 silent";
+          }
+          {
+            match.class = "^WebCord$";
+            workspace = "6 silent";
+          }
+          {
+            match.title = "^Microsoft Teams*$";
+            workspace = "6 silent";
+            tile = true;
+          }
+          {
+            match.class = "^thunderbird$";
+            workspace = "7 silent";
+          }
+          {
+            match.class = "^ch.proton.bridge-gui$";
+            workspace = "7 silent";
+          }
+
+          # some floating applications
+          {
+            match.class = "^org.gnome.Calculator$";
+            float = true;
+          }
+          {
+            match.title = "^Friends List$";
+            float = true;
+          }
+        ]
+        ++ (config.ave.hyprlandwm.hostConfig.window_rule or [ ]);
+      } (removeAttrs config.ave.hyprlandwm.hostConfig [ "window_rule" ]);
 
       # =================================================================================================
       # Keybinds & autostart
