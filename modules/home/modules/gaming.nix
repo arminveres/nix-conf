@@ -8,8 +8,14 @@ let
   getXDpi = scalingFactor: toString (builtins.floor (96 * scalingFactor));
 in
 {
-  options.ave = {
-    gaming.enable = lib.mkEnableOption "enables Home-Manager Gaming module";
+  options.ave.gaming = {
+    enable = lib.mkEnableOption "enables Home-Manager Gaming module";
+    # TODO: consider moving xftScale out of gaming, it affects all X11 apps
+    xftScale = lib.mkOption {
+      type = lib.types.float;
+      default = 1.5;
+      description = "Scaling factor for all X11 apps (e.g. Steam) via Xft.dpi.";
+    };
   };
 
   config = lib.mkIf config.ave.gaming.enable {
@@ -21,8 +27,8 @@ in
       protonplus
       xrdb
     ];
-    # ensure that steam is scaled. Base is 96, multiply with whatever scaling
-    xresources.extraConfig = "Xft.dpi: ${getXDpi 1.5}";
+    # scale X11 apps (e.g. steam). Base is 96, multiply with whatever scaling
+    xresources.extraConfig = "Xft.dpi: ${getXDpi config.ave.gaming.xftScale}";
 
     # Save game backup tool
     services.ludusavi = {

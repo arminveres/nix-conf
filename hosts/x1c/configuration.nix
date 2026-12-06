@@ -69,6 +69,7 @@ in
       desktop.enable = true;
       terminal-tools.enable = true;
       study.enable = true;
+      gaming.xftScale = 1.25;
 
       hyprlandwm = {
         enable = true;
