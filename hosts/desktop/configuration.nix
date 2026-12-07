@@ -217,7 +217,7 @@
       };
     };
 
-    programs.keychain.keys = [ "id_ed25519" ];
+    programs.keychain.keys = [ "gh" ];
 
   };
 

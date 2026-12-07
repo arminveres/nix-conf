@@ -188,7 +188,7 @@ in
       };
     };
 
-    programs.keychain.keys = [ "id_ed25519" ];
+    programs.keychain.keys = [ "gh" ];
     services = {
       blueman-applet.enable = true;
       # Effects only on laptop speakers: speaker route autoloads "Laptop",
