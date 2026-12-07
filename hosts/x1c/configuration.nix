@@ -23,8 +23,11 @@ in
   fm.enable = true;
   fingerprint.enable = true;
   bluetooth.enable = true;
-  docker.enable = true;
   desktop.enable = true;
+
+  docker.enable = true;
+  # save power by enabling on first use only
+  virtualisation.docker.enableOnBoot = false;
 
   # NOTE: enable the gaming module, but since we do not have dGPU and powersettings are managed by nix,
   # skip corectl.
@@ -92,6 +95,7 @@ in
               blur.enabled = false;
               shadow.enabled = false;
             };
+            misc.vrr = 1;
           };
 
           monitor = [
