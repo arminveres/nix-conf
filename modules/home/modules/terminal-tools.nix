@@ -68,7 +68,7 @@ in
         enable = true;
         config = {
           pager = "less --RAW-CONTROL-CHARS --quit-if-one-screen --mouse";
-          theme = "Visual Studio Dark+";
+          theme = "gruvbox-dark";
           style = "plain";
         };
       };
