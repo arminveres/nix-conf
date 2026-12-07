@@ -77,7 +77,7 @@ in
         enable = true;
         enableZshIntegration = lib.mkIf config.ave.zsh.enable true;
         extraFlags = [
-          "--noask"
+          # "--noask"
           "--quiet"
           "--quick"
           "--dir \"$XDG_RUNTIME_DIR\"/keychain"
