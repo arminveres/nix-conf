@@ -34,6 +34,7 @@
     zsh.enable = true;
     neovim.enable = true;
     terminal-tools.enable = true;
+    latex.enable = true;
   };
 
   programs = {
