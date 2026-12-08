@@ -34,6 +34,8 @@
     zsh.enable = true;
     neovim.enable = true;
     terminal-tools.enable = true;
+    pi.enable = true;
+    pi.gondolin.enable = true;
     latex.enable = true;
   };
 

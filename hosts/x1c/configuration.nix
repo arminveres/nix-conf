@@ -71,6 +71,8 @@ in
       latex.enable = true;
       desktop.enable = true;
       terminal-tools.enable = true;
+      pi.enable = true;
+      pi.gondolin.enable = true;
       study.enable = true;
       gaming.xftScale = 1.25;
 

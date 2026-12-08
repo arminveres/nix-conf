@@ -29,6 +29,8 @@
     ave = {
       zsh.enable = true;
       terminal-tools.enable = true;
+      pi.enable = true;
+      pi.gondolin.enable = true;
       neovim.enable = true;
       latex.enable = true;
       desktop.enable = true;

@@ -13,6 +13,7 @@
     ./desktop.nix
     ./zsh.nix
     ./terminal-tools.nix
+    ./pi.nix
   ];
   ave = {
     # First all by default enabled modules
@@ -27,5 +28,7 @@
     study.enable = lib.mkDefault false;
     zsh.enable = lib.mkDefault false;
     terminal-tools.enable = lib.mkDefault false;
+    pi.enable = lib.mkDefault false;
+    pi.gondolin.enable = lib.mkDefault false;
   };
 }
