@@ -78,6 +78,7 @@ in
         taplo
         yaml-language-server
         shfmt
+        libxml2 # xmllint, xml formatter
         shellcheck
         prettier
         ruff
