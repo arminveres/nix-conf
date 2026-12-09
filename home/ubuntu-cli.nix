@@ -31,6 +31,7 @@
   };
 
   ave = {
+    ssh.skipConfigD = [ "personal" "hpc" ];
     zsh.enable = true;
     neovim.enable = true;
     terminal-tools.enable = true;

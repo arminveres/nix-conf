@@ -14,5 +14,6 @@
     ./zsh.nix
     ./terminal-tools.nix
     ./pi.nix
+    ./ssh.nix
   ];
 }
