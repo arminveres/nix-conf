@@ -193,7 +193,7 @@ in
     programs.keychain.keys = [ "gh" ];
     services = {
       blueman-applet.enable = true;
-      # Effects only on laptop speakers: speaker route autoloads "Laptop",
+      # Effects only on laptop speakers: speaker route autoloads "Advanced Auto Gain",
       # every other device falls back to the empty "Bypass" preset.
       easyeffects = {
         enable = true;
@@ -224,7 +224,7 @@ in
         device = "alsa_output.pci-0000_00_1f.3-platform-skl_hda_dsp_generic.HiFi__Speaker__sink";
         device-description = "500 Series Chipset Family On-Package High Definition Audio (HD Audio) Speaker";
         device-profile = "Speaker";
-        preset-name = "Laptop";
+        preset-name = "Advanced Auto Gain";
       };
 
   };
